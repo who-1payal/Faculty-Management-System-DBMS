@@ -1,0 +1,24 @@
+-- Insert into Department
+INSERT INTO Department VALUES
+(1, 'Computer Science', 'Dr. Sharma'),
+(2, 'Electronics', 'Dr. Verma');
+
+-- Insert into Faculty
+INSERT INTO Faculty VALUES
+(101, 'Anita Singh', 'anita@gmail.com', '9876543210', 'M.Tech', 8, 1),
+(102, 'Rohit Mehta', 'rohit@gmail.com', '9123456780', 'PhD', 12, 1);
+
+-- Insert into Subject
+INSERT INTO Subject VALUES
+(201, 'DBMS', 4, 1),
+(202, 'Operating Systems', 5, 1);
+
+-- Insert into Teaching_Assignment
+INSERT INTO Teaching_Assignment VALUES
+(1, 101, 201, 4),
+(2, 102, 202, 5);
+
+-- Insert into Salary
+INSERT INTO Salary VALUES
+(1, 101, 50000, 8000, 2000, 56000),
+(2, 102, 70000, 10000, 3000, 77000);

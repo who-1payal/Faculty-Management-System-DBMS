@@ -1,0 +1,48 @@
+-- Create Department table
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    hod_name VARCHAR(50)
+);
+
+-- Create Faculty table
+CREATE TABLE Faculty (
+    faculty_id INT PRIMARY KEY,
+    faculty_name VARCHAR(50),
+    email VARCHAR(50),
+    phone VARCHAR(15),
+    qualification VARCHAR(30),
+    experience INT,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+-- Create Subject table
+CREATE TABLE Subject (
+    subject_id INT PRIMARY KEY,
+    subject_name VARCHAR(50),
+    semester INT,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+-- Create Teaching_Assignment table
+CREATE TABLE Teaching_Assignment (
+    assign_id INT PRIMARY KEY,
+    faculty_id INT,
+    subject_id INT,
+    classes_per_week INT,
+    FOREIGN KEY (faculty_id) REFERENCES Faculty(faculty_id),
+    FOREIGN KEY (subject_id) REFERENCES Subject(subject_id)
+);
+
+-- Create Salary table
+CREATE TABLE Salary (
+    salary_id INT PRIMARY KEY,
+    faculty_id INT,
+    basic_pay DECIMAL(10,2),
+    allowances DECIMAL(10,2),
+    deductions DECIMAL(10,2),
+    net_salary DECIMAL(10,2),
+    FOREIGN KEY (faculty_id) REFERENCES Faculty(faculty_id)
+);
